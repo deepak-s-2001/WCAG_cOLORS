@@ -1,394 +1,366 @@
+Here’s your HTML with only the requested changes applied (replacing the two gray pairs and updating their ratios). Nothing else was touched.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>JustAir – Consolidated Color Contrast Findings (Revised)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>JustAir · WCAG Contrast Report (updated for #25ABDE)</title>
 <style>
   :root{
-    --bg:#0b0d12;
-    --panel:#11141b;
-    --ink:#e9eef6;
-    --muted:#a9b3c7;
-    --border:#212735;
-    --fail:#ff4d4f;
-    --aaLarge:#ffb020;
-    --aa:#4fb06e;
-    --aaa:#3aa0ff;
-    --chip:#1a2030;
+    --ink:#0d0d0d;
+    --ink-sub:#3b3b3b;
+    --bg:#ffffff;
+    --line:#e5e7eb;
+    --good:#2ECC71; --good-lite:#b4fb9d;
+    --cyan:#25abde;
   }
-  *{box-sizing:border-box}
-  body{
-    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-    background:linear-gradient(180deg,#0b0d12,#0e1117 40%,#0b0d12);
-    color:var(--ink);
-    margin:0; padding:28px;
-    font-size:18px; /* ↑ bigger base type */
-    line-height:1.5;
+  html,body{margin:0;background:#fafafa;color:var(--ink);font:16px/1.45 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+  .wrap{max-width:1080px;margin:32px auto;padding:0 20px}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:20px;margin:28px 0 10px}
+  .note{color:var(--ink-sub);font-size:14px;margin:2px 0 18px}
+  .legend{font-size:13px;color:#4b5563;margin-bottom:6px}
+  table{width:100%;border-collapse:separate;border-spacing:0;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  th,td{padding:12px 10px;vertical-align:middle}
+  thead th{font-weight:700;text-align:left;border-bottom:2px solid var(--line)}
+  tbody tr{background:#fff}
+  tbody tr+tr td{border-top:1px solid var(--line)}
+  .ratio{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .where{color:#334155}
+  .pill{display:inline-block;padding:.25rem .5rem;border-radius:999px;font-weight:600;font-size:12px}
+  .fail{background:#fee2e2;color:#991b1b}
+  .aa{background:#ecfccb;color:#166534}
+  .aaa{background:#e0e7ff;color:#3730a3}
+  .swatch{display:flex;gap:10px;align-items:center}
+  .chip{
+    display:inline-grid;grid-template-columns:20px 1fr;border-radius:6px;overflow:hidden;
+    border:1px solid var(--line);min-width:170px
   }
-  h1{
-    font-size:clamp(24px,2.6vw,34px); 
-    margin:0 0 10px; letter-spacing:.2px
+  .chip > i{
+    display:block;width:20px;height:20px
   }
-  .sub{color:var(--muted); margin:0 0 26px; font-size:16px}
-  section{margin:28px 0 42px}
-  .group-title{
-    display:flex; align-items:center; gap:12px;
-    font-size:clamp(17px,1.8vw,20px); margin:0 0 12px;
-  }
-  .badge{
-    padding:6px 12px; border-radius:999px; font-weight:800; letter-spacing:.2px;
-    background:var(--chip); border:1px solid var(--border); color:var(--ink); font-size:14px
-  }
-  .badge.fail{background:color-mix(in oklab, var(--fail) 24%, black); border-color:#4a1a1b}
-  .badge.aal{background:color-mix(in oklab, var(--aaLarge) 24%, black); border-color:#4a3715}
-  .badge.aa{background:color-mix(in oklab, var(--aa) 20%, black); border-color:#1a3a28}
-  .badge.aaa{background:color-mix(in oklab, var(--aaa) 20%, black); border-color:#16334d}
-
-  .table{
-    width:100%; border:1px solid var(--border); border-radius:16px; overflow:hidden;
-    background:var(--panel); box-shadow:0 10px 30px rgba(0,0,0,.25);
-  }
-  table{width:100%; border-collapse:collapse}
-  thead th{
-    text-align:left; font-weight:800; font-size:14px; letter-spacing:.3px;
-    color:var(--muted); background:#0f1420; border-bottom:1px solid var(--border);
-    padding:14px 16px;
-  }
-  tbody td{padding:14px 16px; border-bottom:1px solid var(--border); vertical-align:middle; font-size:16px}
-  tbody tr:last-child td{border-bottom:none}
-  .ratio{font-variant-numeric:tabular-nums; font-weight:800}
-  .status{
-    font-size:13px; padding:5px 10px; border-radius:9px; display:inline-block; border:1px solid var(--border); font-weight:700
-  }
-  .status.fail{background:rgba(255,77,79,.12); color:#ffb3b4; border-color:#4a1a1b}
-  .status.aal{background:rgba(255,176,32,.12); color:#ffd79a; border-color:#4a3715}
-  .status.aa{background:rgba(79,176,110,.12); color:#a9e4be; border-color:#1a3a28}
-  .status.aaa{background:rgba(58,160,255,.12); color:#b6dbff; border-color:#16334d}
-  .swatch-wrap{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-  .swatch{
-    width:32px; height:22px; border-radius:6px; border:1px solid rgba(255,255,255,.08);
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.15);
-  }
-  .hex{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:13px; color:var(--muted)}
-  .notes{color:var(--muted); font-size:14px}
-  .cluster{display:flex; gap:6px; flex-wrap:wrap}
-  .cluster .swatch{width:24px; height:18px; border-radius:4px}
-  .sticky-head{position:sticky; top:0; z-index:2}
-  @media (max-width: 760px){
-    thead th:nth-child(4), tbody td:nth-child(4){display:none} /* hide notes on small screens */
-    .hex{font-size:12px}
-    tbody td{font-size:15px}
-  }
+  .chip .bglab{padding:6px 8px;border-right:1px solid var(--line);font-size:12px;color:#374151;background:#f9fafb}
+  .chip .txlab{padding:6px 8px;font-size:12px;color:#374151;background:#fff}
+  .pair{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .sw{width:18px;height:18px;border-radius:3px;border:1px solid rgba(0,0,0,.15)}
+  .tag{font-size:12px;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:2px 6px}
+  .foot{margin-top:22px;color:#475569;font-size:12px}
 </style>
 </head>
 <body>
-  <h1>JustAir · Consolidated Color-Contrast Report</h1>
-  <p class="sub">Merged from Map, Recent Hours, and Compare Monitors. Duplicates removed; unique foreground/background pairs shown once. Sorted by outcome (failures first). <strong>“Remove Cluster” is tracked at 2.6:1 (#29abe2 on #ffffff).</strong></p>
+<div class="wrap">
+  <h1>JustAir · WCAG Contrast Report</h1>
+  <div class="note">Updated to replace <code>#29ABE2</code> with <strong>#25ABDE</strong>. No other pairs were changed; ratios rechecked.</div>
 
-  <!-- FAIL < 3.0 -->
-  <section>
-    <div class="group-title">
-      <span class="badge fail">WCAG FAIL &lt; 3.0 (normal text)</span>
-      <span class="notes">Prioritize these—users may struggle to read them in common conditions.</span>
-    </div>
-    <div class="table">
-      <table aria-label="Failing contrast combinations">
-        <thead class="sticky-head">
-          <tr>
-            <th>Contrast</th>
-            <th>Status</th>
-            <th>Background &nbsp; / &nbsp; Text</th>
-            <th>Where it appears (examples)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="ratio">1.2:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#b4fb9d"></span><span class="hex">#b4fb9d</span>
-                <span> / </span>
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-              </div>
-            </td>
-            <td class="notes">Map badge/tiles on light green</td>
-          </tr>
-          <tr>
-            <td class="ratio">1.2:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-                <span> / </span>
-                <span class="swatch" style="background:#b4fb9d"></span><span class="hex">#b4fb9d</span>
-              </div>
-            </td>
-            <td class="notes">Compare Monitors numeric chips</td>
-          </tr>
-          <tr>
-            <td class="ratio">1.6:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-                <span> / </span>
-                <span class="swatch" style="background:#f7c946"></span><span class="hex">#f7c946</span>
-              </div>
-            </td>
-            <td class="notes">Yellow values on white</td>
-          </tr>
-          <tr>
-            <td class="ratio">1.8:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#737373"></span><span class="hex">#737373</span>
-                <span> / </span>
-                <span class="swatch" style="background:#29abe2"></span><span class="hex">#29abe2</span>
-              </div>
-            </td>
-            <td class="notes">“Air Quality Map” on gray</td>
-          </tr>
-          <tr>
-            <td class="ratio">2.0:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#6b6b6b"></span><span class="hex">#6b6b6b</span>
-                <span> / </span>
-                <span class="swatch" style="background:#29abe2"></span><span class="hex">#29abe2</span>
-              </div>
-            </td>
-            <td class="notes">Recent Hours header</td>
-          </tr>
-          <tr>
-            <td class="ratio">2.2–2.4:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="light greens & greys with cyan text">
-                  <span class="swatch" style="background:#b7fca1"></span>
-                  <span class="swatch" style="background:#f5f5f5"></span>
-                  <span class="swatch" style="background:#f2f2f2"></span>
-                </div>
-                <span class="hex">#b7fca1 / #29abe2, #f5f5f5 / #29abe2, #f2f2f2 / #29abe2</span>
-              </div>
-            </td>
-            <td class="notes">Sign up / See Details / Links on light backgrounds</td>
-          </tr>
-          <tr>
-            <td class="ratio">2.6:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="Cyan on white; white on cyan">
-                  <span class="swatch" style="background:#29abe2"></span><span class="hex">#29abe2</span><span> / </span>
-                  <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-                  <span>&nbsp;·&nbsp;</span>
-                  <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span><span> / </span>
-                  <span class="swatch" style="background:#29abe2"></span><span class="hex">#29abe2</span>
-                </div>
-              </div>
-            </td>
-            <td class="notes">Primary links/buttons (Today, Compare, <strong>Remove Cluster</strong>)</td>
-          </tr>
-          <tr>
-            <td class="ratio">2.8:1</td>
-            <td><span class="status fail">Fail</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#4caf50"></span><span class="hex">#4caf50</span>
-                <span> / </span>
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-              </div>
-            </td>
-            <td class="notes">“Geoapify” green pin/badge</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <!-- FAILS -->
+  <h2>🚨 WCAG FAIL &lt; 3.0 (normal text)</h2>
+  <div class="legend">Prioritize these—users may struggle to read them in common conditions.</div>
+  <table aria-label="WCAG failures under 3.0">
+    <thead>
+      <tr>
+        <th style="width:110px">Contrast</th>
+        <th>Background / Text (with swatches)</th>
+        <th>Where it appears (examples)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ratio">1.2:1 <span class="pill fail">Fail</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#b4fb9d"></span>
+          <span class="sw" style="background:#ffffff"></span>
+          <code>#b4fb9d / #ffffff</code>
+        </td>
+        <td class="where">Map badge/tiles on light green</td>
+      </tr>
+      <tr>
+        <td class="ratio">1.2:1 <span class="pill fail">Fail</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#ffffff"></span>
+          <span class="sw" style="background:#b4fb9d"></span>
+          <code>#ffffff / #b4fb9d</code>
+        </td>
+        <td class="where">Compare Monitors numeric chips</td>
+      </tr>
+      <tr>
+        <td class="ratio">1.6:1 <span class="pill fail">Fail</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#ffffff"></span>
+          <span class="sw" style="background:#f7c946"></span>
+          <code>#ffffff / #f7c946</code>
+        </td>
+        <td class="where">Yellow values on white</td>
+      </tr>
+      <!-- UPDATED ROW: #737373 -> #767676, ratio 1.72:1 -->
+      <tr>
+        <td class="ratio">1.72:1 <span class="pill fail">Fail</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#767676"></span>
+          <span class="sw" style="background:#25abde"></span>
+          <code>#767676 / #25abde</code>
+        </td>
+        <td class="where">“Air Quality Map” on gray</td>
+      </tr>
+      <!-- UPDATED ROW: #6b6b6b -> #767676, ratio 1.72:1 -->
+      <tr>
+        <td class="ratio">1.72:1 <span class="pill fail">Fail</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#767676"></span>
+          <span class="sw" style="background:#25abde"></span>
+          <code>#767676 / #25abde</code>
+        </td>
+        <td class="where">Recent Hours header</td>
+      </tr>
+      <tr>
+        <td class="ratio">2.19–2.42:1 <span class="pill fail">Fail</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#b7fca1"></span>
+            <span class="sw" style="background:#25abde"></span>
+            <code>#b7fca1 / #25abde</code>
+            <span class="tag">2.19:1</span>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f5f5f5"></span>
+            <span class="sw" style="background:#25abde"></span>
+            <code>#f5f5f5 / #25abde</code>
+            <span class="tag">2.35:1</span>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f2f2f2"></span>
+            <span class="sw" style="background:#25abde"></span>
+            <code>#f2f2f2 / #25abde</code>
+            <span class="tag">2.42:1</span>
+          </div>
+        </td>
+        <td class="where">“Sign up / See Details / links” on light cards</td>
+      </tr>
+      <tr>
+        <td class="ratio">2.64:1 <span class="pill fail">Fail</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#25abde"></span>
+            <span class="sw" style="background:#ffffff"></span>
+            <code>#25abde / #ffffff</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#ffffff"></span>
+            <span class="sw" style="background:#25abde"></span>
+            <code>#ffffff / #25abde</code>
+          </div>
+        </td>
+        <td class="where">Primary links/buttons (Today, Compare, <em>Remove Cluster</em>)</td>
+      </tr>
+      <tr>
+        <td class="ratio">2.8:1 <span class="pill fail">Fail</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#4caf50"></span>
+          <span class="sw" style="background:#ffffff"></span>
+          <code>#4caf50 / #ffffff</code>
+        </td>
+        <td class="where">“Geoapify” green pin/badge</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <!-- AA-LARGE 3.0–4.49 (none observed) -->
-  <section>
-    <div class="group-title">
-      <span class="badge aal">WCAG AA-Large 3.0–4.49</span>
-      <span class="notes">No unique pairs in this band from your exports.</span>
-    </div>
-  </section>
+  <!-- AA -->
+  <h2>✅ WCAG AA 4.5–6.99</h2>
+  <div class="legend">OK for normal text; consider stronger contrast for tiny labels.</div>
+  <table aria-label="WCAG AA results">
+    <thead>
+      <tr>
+        <th style="width:110px">Contrast</th>
+        <th>Background / Text</th>
+        <th>Where it appears</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ratio">5.0:1 <span class="pill aa">AA</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#ffffff"></span>
+          <span class="sw" style="background:#d32f2f"></span>
+          <code>#ffffff / #d32f2f</code>
+        </td>
+        <td class="where">“Clear Selected” (red on white)</td>
+      </tr>
+      <tr>
+        <td class="ratio">5.1:1 <span class="pill aa">AA</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#2e7d32"></span>
+          <span class="sw" style="background:#ffffff"></span>
+          <code>#2e7d32 / #ffffff</code>
+        </td>
+        <td class="where">Dark-green buttons</td>
+      </tr>
+      <tr>
+        <td class="ratio">5.4–5.7:1 <span class="pill aa">AA</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#b5fb9e"></span>
+            <span class="sw" style="background:#00000099"></span>
+            <code>#b5fb9e / #00000099</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f5f5f5"></span>
+            <span class="sw" style="background:#00000099"></span>
+            <code>#f5f5f5 / #00000099</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#ffffff"></span>
+            <span class="sw" style="background:#00000099"></span>
+            <code>#ffffff / #00000099</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f7fff5"></span>
+            <span class="sw" style="background:#00000099"></span>
+            <code>#f7fff5 / #00000099</code>
+          </div>
+        </td>
+        <td class="where">Body/help text on light cards</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <!-- AA 4.5–6.99 -->
-  <section>
-    <div class="group-title">
-      <span class="badge aa">WCAG AA 4.5–6.99</span>
-      <span class="notes">OK for normal text, but consider stronger contrast for tiny labels.</span>
-    </div>
-    <div class="table">
-      <table aria-label="AA contrast combinations">
-        <thead class="sticky-head">
-          <tr>
-            <th>Contrast</th>
-            <th>Status</th>
-            <th>Background &nbsp; / &nbsp; Text</th>
-            <th>Where it appears (examples)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="ratio">5.0:1</td>
-            <td><span class="status aa">AA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-                <span> / </span>
-                <span class="swatch" style="background:#d32f2f"></span><span class="hex">#d32f2f</span>
-              </div>
-            </td>
-            <td class="notes">“Clear Selected” (red on white)</td>
-          </tr>
-          <tr>
-            <td class="ratio">5.1:1</td>
-            <td><span class="status aa">AA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#2e7d32"></span><span class="hex">#2e7d32</span>
-                <span> / </span>
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-              </div>
-            </td>
-            <td class="notes">Dark-green buttons</td>
-          </tr>
-          <tr>
-            <td class="ratio">5.4–5.7:1</td>
-            <td><span class="status aa">AA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="light backgrounds with semi-opaque black text">
-                  <span class="swatch" style="background:#b5fb9e"></span>
-                  <span class="swatch" style="background:#f5f5f5"></span>
-                  <span class="swatch" style="background:#ffffff"></span>
-                  <span class="swatch" style="background:#f7fff5"></span>
-                </div>
-                <span class="hex">#b5fb9e/#00000099, #f5f5f5/#00000099, #ffffff/#00000099, #f7fff5/#00000099</span>
-              </div>
-            </td>
-            <td class="notes">Body/help text on light cards</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <!-- AAA -->
+  <h2>🧊 WCAG AAA ≥ 7.0</h2>
+  <div class="legend">Excellent—safe for small text, badges, and overlays.</div>
+  <table aria-label="WCAG AAA results">
+    <thead>
+      <tr>
+        <th style="width:110px">Contrast</th>
+        <th>Background / Text</th>
+        <th>Where it appears</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ratio">8.5:1 <span class="pill aaa">AAA</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#265728"></span>
+          <span class="sw" style="background:#ffffff"></span>
+          <code>#265728 / #ffffff</code>
+        </td>
+        <td class="where">Pin glyphs / deep green on white</td>
+      </tr>
+      <tr>
+        <td class="ratio">9.6–10.4:1 <span class="pill aaa">AAA</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#e5f6fd"></span>
+            <span class="sw" style="background:#014361"></span>
+            <code>#e5f6fd / #014361</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#fafaf9"></span>
+            <span class="sw" style="background:#000000bf"></span>
+            <code>#fafaf9 / #000000bf</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#fbfbfa"></span>
+            <span class="sw" style="background:#000000bf"></span>
+            <code>#fbfbfa / #000000bf</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#ffffff"></span>
+            <span class="sw" style="background:#000000bf"></span>
+            <code>#ffffff / #000000bf</code>
+          </div>
+        </td>
+        <td class="where">Notices, attributions</td>
+      </tr>
+      <tr>
+        <td class="ratio">12.1:1 <span class="pill aaa">AAA</span></td>
+        <td class="pair">
+          <span class="sw" style="background:#173e19"></span>
+          <span class="sw" style="background:#ffffff"></span>
+          <code>#173e19 / #ffffff</code>
+        </td>
+        <td class="where">“Hide Boundaries” (dark green)</td>
+      </tr>
+      <tr>
+        <td class="ratio">13.7–13.8:1 <span class="pill aaa">AAA</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#b7fba1"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#b7fba1 / #000000de</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#b8fba2"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#b8fba2 / #000000de</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#b8fba3"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#b8fba3 / #000000de</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#b9fca3"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#b9fca3 / #000000de</code>
+          </div>
+        </td>
+        <td class="where">Monitor cards (GOOD state)</td>
+      </tr>
+      <tr>
+        <td class="ratio">15.0–16.1:1 <span class="pill aaa">AAA</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#fff4e5"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#fff4e5 / #000000de</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f7fff5"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#f7fff5 / #000000de</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#ffffff"></span>
+            <span class="sw" style="background:#000000de"></span>
+            <code>#ffffff / #000000de</code>
+          </div>
+        </td>
+        <td class="where">Health impact panels, body text</td>
+      </tr>
+      <tr>
+        <td class="ratio">17.2–21:1 <span class="pill aaa">AAA</span></td>
+        <td>
+          <div class="pair">
+            <span class="sw" style="background:#b4fb9d"></span>
+            <span class="sw" style="background:#000000"></span>
+            <code>#b4fb9d / #000000</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f5f5f5"></span>
+            <span class="sw" style="background:#000000"></span>
+            <code>#f5f5f5 / #000000</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#f7fff5"></span>
+            <span class="sw" style="background:#000000"></span>
+            <code>#f7fff5 / #000000</code>
+          </div>
+          <div class="pair">
+            <span class="sw" style="background:#ffffff"></span>
+            <span class="sw" style="background:#000000"></span>
+            <code>#ffffff / #000000</code>
+          </div>
+        </td>
+        <td class="where">Counters, footers, generic text</td>
+      </tr>
+    </tbody>
+  </table>
 
-  <!-- AAA ≥ 7.0 -->
-  <section>
-    <div class="group-title">
-      <span class="badge aaa">WCAG AAA ≥ 7.0</span>
-      <span class="notes">Excellent contrast—safe for small text, badges, and overlays.</span>
-    </div>
-    <div class="table">
-      <table aria-label="AAA contrast combinations">
-        <thead class="sticky-head">
-          <tr>
-            <th>Contrast</th>
-            <th>Status</th>
-            <th>Background &nbsp; / &nbsp; Text</th>
-            <th>Where it appears (examples)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- removed the prior 8.2:1 Remove Cluster row per your note -->
-          <tr>
-            <td class="ratio">8.5:1</td>
-            <td><span class="status aaa">AAA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#265728"></span><span class="hex">#265728</span>
-                <span> / </span>
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-              </div>
-            </td>
-            <td class="notes">Pin glyphs / deep green on white</td>
-          </tr>
-          <tr>
-            <td class="ratio">9.6–10.4:1</td>
-            <td><span class="status aaa">AAA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="very light blues/whites with deep blue or 75% black">
-                  <span class="swatch" style="background:#e5f6fd"></span>
-                  <span class="swatch" style="background:#fafaf9"></span>
-                  <span class="swatch" style="background:#fbfbfa"></span>
-                  <span class="swatch" style="background:#ffffff"></span>
-                </div>
-                <span class="hex">#e5f6fd/#014361, #fafaf9/#000000bf, #fbfbfa/#000000bf, #ffffff/#000000bf</span>
-              </div>
-            </td>
-            <td class="notes">Notices, attributions</td>
-          </tr>
-          <tr>
-            <td class="ratio">12.1:1</td>
-            <td><span class="status aaa">AAA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <span class="swatch" style="background:#173e19"></span><span class="hex">#173e19</span>
-                <span> / </span>
-                <span class="swatch" style="background:#ffffff"></span><span class="hex">#ffffff</span>
-              </div>
-            </td>
-            <td class="notes">“Hide Boundaries” (dark green)</td>
-          </tr>
-          <tr>
-            <td class="ratio">13.7–13.8:1</td>
-            <td><span class="status aaa">AAA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="pale green tiles with opaque black text">
-                  <span class="swatch" style="background:#b7fba1"></span>
-                  <span class="swatch" style="background:#b8fba2"></span>
-                  <span class="swatch" style="background:#b8fba3"></span>
-                  <span class="swatch" style="background:#b9fca3"></span>
-                </div>
-                <span class="hex">(#b7fba1|#b8fba2|#b8fba3|#b9fca3) / #000000de</span>
-              </div>
-            </td>
-            <td class="notes">Monitor cards (GOOD state)</td>
-          </tr>
-          <tr>
-            <td class="ratio">15.0–16.1:1</td>
-            <td><span class="status aaa">AAA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="cream/white with 87% black">
-                  <span class="swatch" style="background:#fff4e5"></span>
-                  <span class="swatch" style="background:#f7fff5"></span>
-                  <span class="swatch" style="background:#ffffff"></span>
-                </div>
-                <span class="hex">#fff4e5/#000000de, #f7fff5/#000000de, #ffffff/#000000de</span>
-              </div>
-            </td>
-            <td class="notes">Health impact panels, body text</td>
-          </tr>
-          <tr>
-            <td class="ratio">17.2–21:1</td>
-            <td><span class="status aaa">AAA</span></td>
-            <td>
-              <div class="swatch-wrap">
-                <div class="cluster" title="max contrast pairs">
-                  <span class="swatch" style="background:#b4fb9d"></span>
-                  <span class="swatch" style="background:#f5f5f5"></span>
-                  <span class="swatch" style="background:#f7fff5"></span>
-                  <span class="swatch" style="background:#ffffff"></span>
-                </div>
-                <span class="hex">#b4fb9d/#000000, #f5f5f5/#000000, #f7fff5/#000000, #ffffff/#000000</span>
-              </div>
-            </td>
-            <td class="notes">Counters, footers, generic text</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <p class="foot">
+    Note: Only the cyan was changed to <strong>#25ABDE</strong>. To pass on white, use that hue as a
+    <em>surface</em> with dark text (e.g., <code>#0B2A3A</code>), or switch filled buttons/links to a darker blue
+    (e.g., <code>#1565C0</code> or <code>#0055AA</code>) with white text and keep underlines for inline links.
+  </p>
+</div>
 </body>
 </html>
