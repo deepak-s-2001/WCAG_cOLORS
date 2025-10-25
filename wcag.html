@@ -1,6 +1,3 @@
-Here’s your HTML with only the requested changes applied (replacing the two gray pairs and updating their ratios). Nothing else was touched.
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -52,10 +49,8 @@ Here’s your HTML with only the requested changes applied (replacing the two gr
 <body>
 <div class="wrap">
   <h1>JustAir · WCAG Contrast Report</h1>
-  <div class="note">Updated to replace <code>#29ABE2</code> with <strong>#25ABDE</strong>. No other pairs were changed; ratios rechecked.</div>
-
   <!-- FAILS -->
-  <h2>🚨 WCAG FAIL &lt; 3.0 (normal text)</h2>
+  <h2>WCAG FAIL &lt; 3.0 (normal text)</h2>
   <div class="legend">Prioritize these—users may struggle to read them in common conditions.</div>
   <table aria-label="WCAG failures under 3.0">
     <thead>
@@ -166,7 +161,7 @@ Here’s your HTML with only the requested changes applied (replacing the two gr
   </table>
 
   <!-- AA -->
-  <h2>✅ WCAG AA 4.5–6.99</h2>
+  <h2>WCAG AA 4.5–6.99</h2>
   <div class="legend">OK for normal text; consider stronger contrast for tiny labels.</div>
   <table aria-label="WCAG AA results">
     <thead>
@@ -225,7 +220,7 @@ Here’s your HTML with only the requested changes applied (replacing the two gr
   </table>
 
   <!-- AAA -->
-  <h2>🧊 WCAG AAA ≥ 7.0</h2>
+  <h2>WCAG AAA ≥ 7.0</h2>
   <div class="legend">Excellent—safe for small text, badges, and overlays.</div>
   <table aria-label="WCAG AAA results">
     <thead>
@@ -356,11 +351,6 @@ Here’s your HTML with only the requested changes applied (replacing the two gr
     </tbody>
   </table>
 
-  <p class="foot">
-    Note: Only the cyan was changed to <strong>#25ABDE</strong>. To pass on white, use that hue as a
-    <em>surface</em> with dark text (e.g., <code>#0B2A3A</code>), or switch filled buttons/links to a darker blue
-    (e.g., <code>#1565C0</code> or <code>#0055AA</code>) with white text and keep underlines for inline links.
-  </p>
 </div>
 </body>
 </html>
